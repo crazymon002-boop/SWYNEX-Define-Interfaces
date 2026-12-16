@@ -1,0 +1,22 @@
+VALIDATION EVIDENCE — SWYNEX TASK 01
+====================================
+
+T01 — Normal supplied input
+Expected: Accept all 24 records; required fields and constraints valid.
+Observed: ACCEPTED; 24 records checked; 0 validation errors.
+Result: PASS
+Evidence: original_input.csv and working_output.csv each contain 24 records and 6 fields.
+
+T02 — Empty input
+Expected: Reject empty input and report zero records.
+Observed: REJECTED; Input contains zero records.
+Result: PASS
+Evidence: Synthetic zero-row DataFrame passed to validation function.
+
+T03 — Constraint violation
+Expected: Reject a negative sensor value.
+Observed: REJECTED; 'value' must be non-negative.
+Result: PASS
+Evidence: Synthetic test record based on SAMPLE-0001 with value changed to -1. Supplied original input remains unchanged.
+
+All test cases above were executed using the validation rules documented in interface_spec.md. Synthetic test data was used only for T02 and T03.

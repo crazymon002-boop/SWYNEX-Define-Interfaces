@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (supplied 24-row dataset),Accept all 24 records; required fields and constraints valid.,Accepted; 24 records checked; errors: 0.,PASS,validate.py output: Normal supplied input; working_output.csv contains 24 rows and 6 fields.
+T02,Missing or empty input (zero records),Reject empty input and report that it contains zero records.,Rejected; Input contains zero records.,PASS,validate.py output: Empty input; zero-row DataFrame used as synthetic test input.
+T03,Constraint violation (negative sensor value),Reject record because value must be non-negative.,Rejected; 'value' must be non-negative.,PASS,validate.py output: Negative value; synthetic test based on SAMPLE-0001 with value changed to -1; original file unchanged.
